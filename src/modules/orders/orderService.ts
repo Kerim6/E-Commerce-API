@@ -21,7 +21,7 @@ import type { OrderStatusInput } from './orderTypes.ts'
 export const checkoutService = async (userId: string) => {
   const checkoutTransaction = await db.transaction(async (tx) => {
     // Load the user's cart and its items.
-    const cart = await findCartWithItems(userId)
+    const cart = await findCartWithItems(userId, tx)
 
     if (!cart) {
       throw new NotFoundError('Cart not found')
