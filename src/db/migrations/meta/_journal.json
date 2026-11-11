@@ -8,6 +8,13 @@
       "when": 1788606753606,
       "tag": "0000_clean_spyke",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794301503649,
+      "tag": "0001_strong_cobalt_man",
+      "breakpoints": true
     }
   ]
 }
