@@ -15,6 +15,13 @@
       "when": 1794301503649,
       "tag": "0001_strong_cobalt_man",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794653839819,
+      "tag": "0002_majestic_dragon_man",
+      "breakpoints": true
     }
   ]
 }
