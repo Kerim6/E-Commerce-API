@@ -1,8 +1,8 @@
 {
   "name": "e-commerce-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A RESTful e-commerce backend built with Node.js, TypeScript, Express, PostgreSQL, and Drizzle ORM.",
+  "main": "src/index.ts",
   "scripts": {
     "dev": "node --watch src/index.ts",
     "start": "node src/index.ts",
@@ -17,8 +17,18 @@
     "db:seed": "cross-env NODE_ENV=development APP_STAGE=dev tsx src/db/seed.ts",
     "db:seed:test": "cross-env NODE_ENV=test APP_STAGE=test tsx src/db/seed.ts"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "nodejs",
+    "typescript",
+    "express",
+    "postgresql",
+    "drizzle-orm",
+    "rest-api",
+    "backend",
+    "ecommerce",
+    "vitest"
+  ],
+  "author": "Abdulrahman Krayem",
   "license": "ISC",
   "type": "module",
   "dependencies": {

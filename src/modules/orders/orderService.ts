@@ -124,7 +124,7 @@ export const cancelOrderService = async (
     }
     await updateOrderStatus(order.id, 'cancelled', tx)
 
-    return getOrder(order.id, userId, tx)
+    return getOrder(order.id, order.userId, tx)
   })
   return cancelTransaction
 }

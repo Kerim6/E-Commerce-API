@@ -20,8 +20,8 @@ export function validateRequest(target: RequestTarget, schema: ZodType) {
           params: 'URL parameters validation failed',
         }
         return res.status(400).json({
-          error: contextMessage[target],
-          details: error.issues.map((err) => ({
+          message: contextMessage[target],
+          errors: error.issues.map((err) => ({
             field: err.path.join('.'),
             message: err.message,
           })),

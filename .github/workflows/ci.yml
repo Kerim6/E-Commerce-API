@@ -50,6 +50,7 @@ jobs:
 
       - name: Run database migrations
         run: npm run db:migrate
+        env: APP_STAGE = test
 
       - name: Run tests
         run: npm test
