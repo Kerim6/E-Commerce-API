@@ -1,7 +1,10 @@
 import { Router } from 'express'
 import { authenticate, authorize } from '../../middleware/auth.ts'
 import { validateRequest } from '../../middleware/validation.ts'
-import { createAddressController } from './addressController.ts'
+import {
+  createAddressController,
+  findAddressesController,
+} from './addressController.ts'
 import { addressCreateSchema } from './addressValidator.ts'
 
 const router = Router()
@@ -14,5 +17,7 @@ router.post(
   validateRequest('body', addressCreateSchema),
   createAddressController,
 )
+
+router.get('/', authorize('admin', 'user'), findAddressesController)
 
 export default router

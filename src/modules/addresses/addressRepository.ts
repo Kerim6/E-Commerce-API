@@ -5,7 +5,7 @@ import type {
 } from './addressTypes.ts'
 import { db } from '../../db/connection.ts'
 import { addresses } from '../../db/schema/addresses.ts'
-import { eq } from 'drizzle-orm'
+import { eq, desc } from 'drizzle-orm'
 import { orderAddresses } from '../../db/schema/orderAddresses.ts'
 import { users } from '../../db/schema/users.ts'
 
@@ -23,6 +23,7 @@ export const findAddressesByUserId = async (
 ) => {
   return await database.query.addresses.findMany({
     where: eq(addresses.userId, userId),
+    orderBy: [desc(addresses.createdAt)],
   })
 }
 

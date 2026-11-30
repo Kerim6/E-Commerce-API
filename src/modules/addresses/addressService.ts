@@ -31,3 +31,7 @@ export const createAddressService = async (
   })
   return addressTransaction
 }
+
+export const findAddressesService = async (userId: string) => {
+  return await findAddressesByUserId(userId)
+}
