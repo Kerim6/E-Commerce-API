@@ -2,7 +2,6 @@
   "name": "e-commerce-api",
   "version": "1.0.0",
   "description": "A RESTful e-commerce backend built with Node.js, TypeScript, Express, PostgreSQL, and Drizzle ORM.",
-  "main": "src/index.ts",
   "scripts": {
     "dev": "node --watch src/index.ts",
     "start": "node src/index.ts",
