@@ -12,6 +12,7 @@ import categoryRoutes from './modules/categories/categoryRoutes.ts'
 import productRoutes from './modules/products/productRoutes.ts'
 import cartRoutes from './modules/carts/cartRoute.ts'
 import orderRoutes from './modules/orders/orderRoute.ts'
+import addressRoutes from './modules/addresses/addressRoutes.ts'
 import { AppError } from './errors/AppError.ts'
 import swaggerUi from 'swagger-ui-express'
 import { swaggerSpec } from './config/swagger.ts'
@@ -44,6 +45,7 @@ app.use('/api/v1/categories', categoryRoutes)
 app.use('/api/v1/products', productRoutes)
 app.use('/api/v1/items', cartRoutes)
 app.use('/api/v1/orders', orderRoutes)
+app.use('/api/v1/addresses', addressRoutes)
 
 app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
   if (err instanceof AppError) {
