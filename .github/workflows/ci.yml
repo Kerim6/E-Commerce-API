@@ -35,8 +35,14 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Diagnose and regenerate lock file
+        run: |
+          npm install --package-lock-only --include=optional
+          echo "Checking required dependency entries..."
+          npm ls @emnapi/core @emnapi/runtime esbuild yaml --package-lock-only
+          echo "Checking lock file..."
+          grep -n '"node_modules/@emnapi/core"' package-lock.json
+          grep -n '"node_modules/@emnapi/runtime"' package-lock.json
 
       - name: Create test environment
         run: |
