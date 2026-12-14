@@ -1,72 +1,64 @@
-# E-Commerce API
+# E-Commerce REST API
 
-A deployed RESTful e-commerce backend built with **Node.js, TypeScript,
-Express 5, PostgreSQL, and Drizzle ORM**.
+A backend e-commerce application built with Node.js, TypeScript, Express 5, PostgreSQL, and Drizzle ORM.
 
-The project demonstrates practical backend engineering beyond basic
-CRUD, including authentication, authorization, validation, relational
-data modeling, inventory management, transactional workflows, automated
-integration testing, API documentation, database migrations, and
-production deployment.
+The application provides RESTful endpoints for user authentication, product and category management, shopping carts, and order processing.
 
-> **API version:** `/api/v1`
+It demonstrates practical backend engineering concepts, including JWT authentication, role-based authorization, relational database design, request validation, transactional operations, inventory management, and automated integration testing.
 
-## Live API Documentation
+**API version:** `/api/v1`
 
-**Swagger UI:**
-https://e-commerce-api-production-60ec.up.railway.app/api-docs/
-
-The API is deployed on Railway with a managed PostgreSQL database.
-Production database migrations are applied during the deployment process
-before the application starts.
+**Live API Documentation:** [Swagger UI](https://e-commerce-api-production-60ec.up.railway.app/api-docs/)
 
 ## Highlights
 
--   JWT-based authentication and role-based authorization
--   User registration and login
--   Admin-only product and category management
--   Shopping cart and cart-item management
--   Order checkout and lifecycle management
--   Inventory and stock validation
--   Transaction-backed checkout and order cancellation
--   Product name and price snapshots in order items
--   Zod request validation
--   Centralized application error handling
--   PostgreSQL relational data modeling
--   Modular controller/service/repository architecture
--   Integration testing with Vitest and Supertest
--   137 passing integration tests across 17 test files
--   Separate development and test databases
--   Reusable test factories and helpers
--   Swagger/OpenAPI documentation
--   Drizzle Kit database migrations
--   Production deployment on Railway
+- JWT-based authentication and role-based authorization
+- User registration and login
+- Admin-only product and category management
+- Shopping cart and cart-item management
+- Order checkout and lifecycle management
+- Inventory and stock validation
+- Transaction-backed checkout and order cancellation
+- Product name and price snapshots in order items
+- Zod request validation
+- Centralized application error handling
+- PostgreSQL relational data modeling
+- Modular controller/service/repository architecture
+- Integration testing with Vitest and Supertest
+- 137 passing integration tests across 17 test files
+- Separate development and test databases
+- Reusable test factories and helpers
+- Swagger/OpenAPI documentation
+- Drizzle Kit database migrations
+- Production deployment on Railway
 
 ## Tech Stack
 
-  Area                Technology
-  ------------------- --------------------
-  Runtime             Node.js
-  Language            TypeScript
-  Framework           Express 5
-  Database            PostgreSQL
-  ORM                 Drizzle ORM
-  Migrations          Drizzle Kit
-  Validation          Zod / drizzle-zod
-  Authentication      JWT (`jose`)
-  Password hashing    bcrypt
-  Testing             Vitest / Supertest
-  API documentation   Swagger / OpenAPI
-  Security            Helmet / CORS
-  Logging             Morgan
-  Deployment          Railway
+Area Technology
+
+---
+
+Runtime Node.js
+Language TypeScript
+Framework Express 5
+Database PostgreSQL
+ORM Drizzle ORM
+Migrations Drizzle Kit
+Validation Zod / drizzle-zod
+Authentication JWT (`jose`)
+Password hashing bcrypt
+Testing Vitest / Supertest
+API documentation Swagger / OpenAPI
+Security Helmet / CORS
+Logging Morgan
+Deployment Railway
 
 ## Architecture
 
 The application uses a modular, layered architecture that separates HTTP
 handling, business rules, and database access.
 
-``` text
+```text
 HTTP Request
      |
      v
@@ -92,7 +84,7 @@ Auth Authorization Validation
 
 Typical feature modules contain:
 
-``` text
+```text
 module/
 ├── controller
 ├── service
@@ -108,7 +100,7 @@ repositories isolate database operations.
 
 ## Project Structure
 
-``` text
+```text
 .
 ├── env.ts
 ├── drizzle.config.ts
@@ -143,17 +135,17 @@ repositories isolate database operations.
 
 The application uses PostgreSQL with relational tables for:
 
--   Users
--   Categories
--   Products
--   Product images
--   Carts
--   Cart items
--   Orders
--   Order items
--   Addresses
--   Order addresses
--   Reviews
+- Users
+- Categories
+- Products
+- Product images
+- Carts
+- Cart items
+- Orders
+- Order items
+- Addresses
+- Order addresses
+- Reviews
 
 Important constraints include unique user emails, unique
 product/category names and slugs, one cart per user, one cart item per
@@ -166,22 +158,24 @@ statuses.
 
 Base path: `/api/v1/auth`
 
-  Method   Endpoint      Auth     Description
-  -------- ------------- -------- -------------------------
-  POST     `/register`   Public   Register a customer
-  POST     `/login`      Public   Authenticate a customer
+Method Endpoint Auth Description
+
+---
+
+POST `/register` Public Register a customer
+POST `/login` Public Authenticate a customer
 
 Protected requests use:
 
-``` http
+```http
 Authorization: Bearer <JWT>
 ```
 
 The application has two roles:
 
--   `user` - customer access to their own cart and orders
--   `admin` - customer access plus product/category administration and
-    order-status management
+- `user` - customer access to their own cart and orders
+- `admin` - customer access plus product/category administration and
+  order-status management
 
 Users cannot register themselves as administrators.
 
@@ -189,25 +183,29 @@ Users cannot register themselves as administrators.
 
 Base path: `/api/v1/categories`
 
-  Method   Endpoint   Role         Description
-  -------- ---------- ------------ -----------------
-  POST     `/`        Admin        Create category
-  GET      `/`        User/Admin   List categories
-  GET      `/:id`     User/Admin   Get category
-  PUT      `/:id`     Admin        Update category
-  DELETE   `/:id`     Admin        Delete category
+Method Endpoint Role Description
+
+---
+
+POST `/` Admin Create category
+GET `/` User/Admin List categories
+GET `/:id` User/Admin Get category
+PUT `/:id` Admin Update category
+DELETE `/:id` Admin Delete category
 
 ### Products
 
 Base path: `/api/v1/products`
 
-  Method   Endpoint   Role     Description
-  -------- ---------- -------- ----------------
-  GET      `/`        Public   List products
-  GET      `/:id`     Public   Get product
-  POST     `/`        Admin    Create product
-  PATCH    `/:id`     Admin    Update product
-  DELETE   `/:id`     Admin    Delete product
+Method Endpoint Role Description
+
+---
+
+GET `/` Public List products
+GET `/:id` Public Get product
+POST `/` Admin Create product
+PATCH `/:id` Admin Update product
+DELETE `/:id` Admin Delete product
 
 Product creation validates name, slug, price, stock, and category
 ownership.
@@ -218,12 +216,14 @@ Base path: `/api/v1/items`
 
 The endpoint represents the authenticated user's cart.
 
-  Method   Endpoint   Role         Description
-  -------- ---------- ------------ -------------------------
-  POST     `/`        User/Admin   Add product to cart
-  GET      `/`        User/Admin   Get current user's cart
-  PATCH    `/:id`     User/Admin   Update item quantity
-  DELETE   `/:id`     User/Admin   Remove cart item
+Method Endpoint Role Description
+
+---
+
+POST `/` User/Admin Add product to cart
+GET `/` User/Admin Get current user's cart
+PATCH `/:id` User/Admin Update item quantity
+DELETE `/:id` User/Admin Remove cart item
 
 Cart operations enforce user ownership and available product stock.
 Adding the same product again increases its existing cart-item quantity.
@@ -233,17 +233,19 @@ Updating an item's quantity to `0` removes it.
 
 Base path: `/api/v1/orders`
 
-  Method   Endpoint        Role         Description
-  -------- --------------- ------------ ----------------------------
-  POST     `/`             User/Admin   Checkout current cart
-  GET      `/`             User/Admin   List current user's orders
-  GET      `/:id`          User/Admin   Get an order
-  PATCH    `/:id/cancel`   User/Admin   Cancel an order
-  PATCH    `/:id/status`   Admin        Change order status
+Method Endpoint Role Description
+
+---
+
+POST `/` User/Admin Checkout current cart
+GET `/` User/Admin List current user's orders
+GET `/:id` User/Admin Get an order
+PATCH `/:id/cancel` User/Admin Cancel an order
+PATCH `/:id/status` Admin Change order status
 
 Supported statuses:
 
-``` text
+```text
 pending
 processing
 shipped
@@ -253,7 +255,7 @@ cancelled
 
 Valid workflow:
 
-``` text
+```text
 pending ------> processing ------> shipped ------> delivered
    |                 |
    +----> cancelled <-+
@@ -292,18 +294,18 @@ Requests are validated with Zod before reaching controllers.
 
 The API consistently handles:
 
--   Invalid request bodies -\> `400`
--   Invalid UUID parameters -\> `400`
--   Authentication failures -\> `401`
--   Authorization failures -\> `403`
--   Missing resources -\> `404`
--   Business conflicts -\> `409`
--   Unexpected errors -\> `500`
+- Invalid request bodies -\> `400`
+- Invalid UUID parameters -\> `400`
+- Authentication failures -\> `401`
+- Authorization failures -\> `403`
+- Missing resources -\> `404`
+- Business conflicts -\> `409`
+- Unexpected errors -\> `500`
 
 Application errors use a centralized error handler and return a
 consistent response shape:
 
-``` json
+```json
 {
   "message": "Error message"
 }
@@ -313,16 +315,16 @@ consistent response shape:
 
 The API includes:
 
--   JWT authentication
--   Bcrypt password hashing
--   Role-based authorization
--   Zod input validation
--   Helmet security headers
--   Configurable CORS
--   Centralized error handling
--   Separate test and development databases
--   Authentication responses that avoid unnecessarily revealing account
-    existence
+- JWT authentication
+- Bcrypt password hashing
+- Role-based authorization
+- Zod input validation
+- Helmet security headers
+- Configurable CORS
+- Centralized error handling
+- Separate test and development databases
+- Authentication responses that avoid unnecessarily revealing account
+  existence
 
 ## Testing
 
@@ -334,19 +336,19 @@ than mocking the entire application.
 
 The suite covers:
 
--   Health endpoint
--   Authentication
--   Category CRUD operations
--   Product CRUD operations
--   Cart creation and ownership
--   Cart item validation and stock rules
--   Order checkout
--   Order retrieval
--   Order cancellation
--   Order status management
--   Transaction rollback scenarios
--   Authorization and authentication failures
--   Invalid request data and resource identifiers
+- Health endpoint
+- Authentication
+- Category CRUD operations
+- Product CRUD operations
+- Cart creation and ownership
+- Cart item validation and stock rules
+- Order checkout
+- Order retrieval
+- Order cancellation
+- Order status management
+- Transaction rollback scenarios
+- Authorization and authentication failures
+- Invalid request data and resource identifiers
 
 Reusable factories and helpers under `src/tests/factories` and
 `src/tests/helpers` keep test setup consistent and allow individual
@@ -354,7 +356,7 @@ tests to focus on behavior.
 
 ### Test Commands
 
-``` bash
+```bash
 npm test
 npm run test:watch
 npm run test:coverage
@@ -362,17 +364,17 @@ npm run test:coverage
 
 Latest recorded test run:
 
-``` text
+```text
 Test Files  17 passed (17)
 Tests       137 passed (137)
 ```
 
 ### Test Coverage
 
--   Statements: 92.61%
--   Branches: 87.03%
--   Functions: 88.4%
--   Lines: 92.73%
+- Statements: 92.61%
+- Branches: 87.03%
+- Functions: 88.4%
+- Lines: 92.73%
 
 ## Deployment
 
@@ -381,13 +383,13 @@ service.
 
 The production deployment uses:
 
--   Railway-managed environment variables
--   A PostgreSQL connection provided through `DATABASE_URL`
--   Drizzle Kit migrations applied as a pre-deploy step with
-    `npm run db:migrate`
--   The Railway-provided `PORT`
--   Binding to `0.0.0.0` for external traffic
--   Swagger UI configured to use the current deployed host
+- Railway-managed environment variables
+- A PostgreSQL connection provided through `DATABASE_URL`
+- Drizzle Kit migrations applied as a pre-deploy step with
+  `npm run db:migrate`
+- The Railway-provided `PORT`
+- Binding to `0.0.0.0` for external traffic
+- Swagger UI configured to use the current deployed host
 
 Production Swagger documentation:
 
@@ -397,18 +399,18 @@ https://e-commerce-api-production-60ec.up.railway.app/api-docs/
 
 ### Requirements
 
--   Node.js
--   npm
--   PostgreSQL
+- Node.js
+- npm
+- PostgreSQL
 
 Create two PostgreSQL databases:
 
--   One for development
--   One for automated tests
+- One for development
+- One for automated tests
 
 ### Install
 
-``` bash
+```bash
 npm install
 ```
 
@@ -418,7 +420,7 @@ Create `.env` for development and `.env.test` for tests.
 
 Example:
 
-``` dotenv
+```dotenv
 NODE_ENV=development
 APP_STAGE=dev
 PORT=3000
@@ -436,14 +438,14 @@ Do not commit real credentials or secrets.
 
 After configuring the database:
 
-``` bash
+```bash
 npm run db:generate
 npm run db:migrate
 ```
 
 For local development, the current schema can also be pushed directly:
 
-``` bash
+```bash
 npm run db:push
 ```
 
@@ -451,25 +453,25 @@ npm run db:push
 
 Development:
 
-``` bash
+```bash
 npm run dev
 ```
 
 Production-style start:
 
-``` bash
+```bash
 npm start
 ```
 
 Local API:
 
-``` text
+```text
 http://localhost:3000
 ```
 
 Local Swagger documentation:
 
-``` text
+```text
 http://localhost:3000/api-docs
 ```
 
@@ -477,13 +479,13 @@ http://localhost:3000/api-docs
 
 Demo data can be generated with:
 
-``` bash
+```bash
 npm run db:seed
 ```
 
 Test seed:
 
-``` bash
+```bash
 npm run db:seed:test
 ```
 
@@ -492,18 +494,20 @@ npm run db:seed:test
 
 ## NPM Scripts
 
-  Command                   Description
-  ------------------------- --------------------------------
-  `npm run dev`             Start API with Node watch mode
-  `npm start`               Start API
-  `npm test`                Run tests
-  `npm run test:watch`      Run tests in watch mode
-  `npm run test:coverage`   Generate test coverage
-  `npm run db:generate`     Generate Drizzle migrations
-  `npm run db:migrate`      Apply migrations
-  `npm run db:push`         Push current schema
-  `npm run db:seed`         Seed development database
-  `npm run db:seed:test`    Seed test database
+Command Description
+
+---
+
+`npm run dev` Start API with Node watch mode
+`npm start` Start API
+`npm test` Run tests
+`npm run test:watch` Run tests in watch mode
+`npm run test:coverage` Generate test coverage
+`npm run db:generate` Generate Drizzle migrations
+`npm run db:migrate` Apply migrations
+`npm run db:push` Push current schema
+`npm run db:seed` Seed development database
+`npm run db:seed:test` Seed test database
 
 ## What This Project Demonstrates
 
@@ -512,35 +516,35 @@ rather than simply CRUD implementation.
 
 It demonstrates:
 
--   Designing RESTful APIs
--   Building modular Node.js applications with TypeScript
--   Separating controllers, business logic, and data access
--   Modeling relational data with PostgreSQL
--   Using an ORM and versioned database migrations
--   Implementing JWT authentication and RBAC
--   Validating untrusted input
--   Enforcing business rules at the service layer
--   Managing inventory and stock
--   Designing transactional workflows
--   Handling failures and rollback scenarios
--   Writing integration tests around real HTTP behavior
--   Building reusable test factories and helpers
--   Maintaining separate development and test environments
--   Documenting APIs with Swagger/OpenAPI
--   Deploying a Node.js API with PostgreSQL to a production hosting
-    environment
+- Designing RESTful APIs
+- Building modular Node.js applications with TypeScript
+- Separating controllers, business logic, and data access
+- Modeling relational data with PostgreSQL
+- Using an ORM and versioned database migrations
+- Implementing JWT authentication and RBAC
+- Validating untrusted input
+- Enforcing business rules at the service layer
+- Managing inventory and stock
+- Designing transactional workflows
+- Handling failures and rollback scenarios
+- Writing integration tests around real HTTP behavior
+- Building reusable test factories and helpers
+- Maintaining separate development and test environments
+- Documenting APIs with Swagger/OpenAPI
+- Deploying a Node.js API with PostgreSQL to a production hosting
+  environment
 
 ## Future Improvements
 
 Potential next improvements include:
 
--   Pagination, filtering, and product search
--   Product image endpoints
--   Review endpoints
--   Address management
--   Refresh-token authentication
--   Stronger concurrency protection during checkout
--   Docker / Docker Compose
+- Pagination, filtering, and product search
+- Product image endpoints
+- Review endpoints
+- Address management
+- Refresh-token authentication
+- Stronger concurrency protection during checkout
+- Docker / Docker Compose
 
 ## License
 
