@@ -1,3 +1,4 @@
+import { env as loadEnv } from 'custom-env'
 import { z } from 'zod'
 import dotenv from 'dotenv'
 
