@@ -1,6 +1,6 @@
 {
-  "id": "3490fe4e-4ec3-46d2-af66-2068a5dc8fab",
-  "prevId": "fba5f52c-642c-4517-aeaf-9cdd573fa80c",
+  "id": "c1284e49-3d46-4f20-a18c-851c1d779fe1",
+  "prevId": "617f5a93-cec7-4582-91fa-3fb3945c2e8d",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -25,25 +25,25 @@
           "name": "country",
           "type": "varchar(50)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "city": {
           "name": "city",
           "type": "varchar(50)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "street": {
           "name": "street",
           "type": "varchar(100)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "postal_code": {
           "name": "postal_code",
           "type": "varchar(50)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "is_default": {
           "name": "is_default",
@@ -312,25 +312,25 @@
           "name": "country",
           "type": "varchar(50)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "city": {
           "name": "city",
           "type": "varchar(50)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "street": {
           "name": "street",
           "type": "varchar(100)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "postal_code": {
           "name": "postal_code",
           "type": "varchar(50)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "created_at": {
           "name": "created_at",
@@ -357,7 +357,15 @@
         }
       },
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
+      "uniqueConstraints": {
+        "order_addresses_order_id_unique": {
+          "name": "order_addresses_order_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "order_id"
+          ]
+        }
+      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -385,9 +393,15 @@
           "primaryKey": false,
           "notNull": true
         },
+        "product_name": {
+          "name": "product_name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
         "unit_price": {
           "name": "unit_price",
-          "type": "numeric",
+          "type": "double precision",
           "primaryKey": false,
           "notNull": true
         },
@@ -459,7 +473,7 @@
         },
         "status": {
           "name": "status",
-          "type": "statusEnum",
+          "type": "order_statusEnum",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
@@ -467,7 +481,7 @@
         },
         "total_price": {
           "name": "total_price",
-          "type": "numeric",
+          "type": "double precision",
           "primaryKey": false,
           "notNull": true
         },
@@ -851,16 +865,8 @@
     }
   },
   "enums": {
-    "public.role": {
-      "name": "role",
-      "schema": "public",
-      "values": [
-        "admin",
-        "user"
-      ]
-    },
-    "public.statusEnum": {
-      "name": "statusEnum",
+    "public.order_statusEnum": {
+      "name": "order_statusEnum",
       "schema": "public",
       "values": [
         "pending",
@@ -868,6 +874,14 @@
         "shipped",
         "delivered",
         "cancelled"
+      ]
+    },
+    "public.role": {
+      "name": "role",
+      "schema": "public",
+      "values": [
+        "admin",
+        "user"
       ]
     }
   },
