@@ -12,8 +12,11 @@ type AddToCartOptions = {
 export const createTestCartItem = async (
   token: string,
   options: AddToCartOptions = {},
+  adminToken?: string,
 ) => {
-  const admin = await createTestUser({ role: 'admin' })
+  const admin = adminToken
+    ? { token: adminToken }
+    : await createTestUser({ role: 'admin' })
 
   const category = await createTestCategory(admin.token)
 

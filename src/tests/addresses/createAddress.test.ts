@@ -133,7 +133,7 @@ describe('POST /api/v1/addresses', () => {
       .send({})
 
     expect(response.status).toBe(400)
-    expect(response.body.error).toBe('Request body validation failed')
+    expect(response.body.message).toBe('Request body validation failed')
   })
 
   it('should reject empty fields', async () => {
@@ -146,7 +146,7 @@ describe('POST /api/v1/addresses', () => {
     })
 
     expect(address.response.status).toBe(400)
-    expect(address.response.body.error).toBe('Request body validation failed')
+    expect(address.response.body.message).toBe('Request body validation failed')
   })
 
   it('should reject fields that exceed the maximum length', async () => {
@@ -159,7 +159,7 @@ describe('POST /api/v1/addresses', () => {
     })
 
     expect(address.response.status).toBe(400)
-    expect(address.response.body.error).toBe('Request body validation failed')
+    expect(address.response.body.message).toBe('Request body validation failed')
   })
 
   it('should reject non-string fields', async () => {
@@ -175,6 +175,6 @@ describe('POST /api/v1/addresses', () => {
       })
 
     expect(response.status).toBe(400)
-    expect(response.body.error).toBe('Request body validation failed')
+    expect(response.body.message).toBe('Request body validation failed')
   })
 })
